@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Year kwitis</title>
+<meta name="claude:search" content="An animated Happy New Year 2027 greeting page. You light the fuse of a kwitis, a Filipino skyrocket, on a boat in a night harbour, and it opens a fireworks show with a countdown, the greeting written in sparks, and a finale where a photo in a glowing star lantern frame bursts out as a firework, with real fireworks recordings and budots dance music for sound. Tap the sky to launch more. Also: fireworks card, e-card, logo reveal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Paytone+One&display=swap">
+<style>
+:root{--ink:#fff6e6;--coral:#ff6b4a;--mint:#7ff0cf}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#041318;color:var(--ink);color-scheme:dark;font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow:hidden;position:relative;-webkit-user-select:none;user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1,h2{font:400 clamp(32px,8vw,52px)/1.05 "Paytone One",Figtree,sans-serif;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:balance}
+button{font:700 17px/1 Figtree,system-ui,sans-serif;min-height:48px;padding:0 24px;border-radius:24px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+.main{background:var(--coral);color:#2a0a02}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.card{position:absolute;left:0;right:0;padding:0 20px;display:grid;justify-items:center;gap:14px;text-align:center;transition:opacity .5s,visibility .5s}
+.off{opacity:0;visibility:hidden;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="city" aria-hidden="true"></canvas>
+
+<style>
+#boat{position:absolute;left:50%;bottom:5%;width:min(300px,72vw);transform:translateX(-50%);overflow:visible;pointer-events:none}
+#boat .bob{animation:bob 4s ease-in-out infinite;transform-origin:150px 150px}
+@keyframes bob{50%{transform:translateY(3px) rotate(-1deg)}}
+#intro{top:11%}
+#mute{position:absolute;top:12px;right:12px;width:48px;padding:0;background:#0b2d33;color:var(--ink)}
+</style>
+<svg id="boat" viewBox="0 0 300 190" aria-hidden="true"><g class="bob">
+  <g id="kw">
+    <path d="M152 58V146" stroke="#c99a5b" stroke-width="4" stroke-linecap="round"/>
+    <rect x="141" y="34" width="22" height="52" rx="2" fill="#ff6b4a"/><path d="M155 34h6a2 2 0 0 1 2 2v48a2 2 0 0 1-2 2h-6z" fill="#c23f26"/>
+    <path d="M141 50l22-9v9l-22 9zM141 68l22-9v9l-22 9z" fill="#ffd36b"/>
+    <path d="M137 35Q147 22 152 8Q157 22 167 35z" fill="#7ff0cf"/><path d="M152 8Q157 22 167 35h-11z" fill="#3fae95"/>
+    <path id="fuse" d="M146 86q-4 9-13 7t-12 9" fill="none" stroke="#fff6e6" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <path d="M144 112h16v7q5 4 5 11v22h-26v-22q0-7 5-11z" fill="#2f8f7c"/><path d="M144 126v22" stroke="#9ff5df" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 128Q56 160 40 172M240 128Q244 160 260 172M60 130H240" fill="none" stroke="#8a5a34" stroke-width="4" stroke-linecap="round"/>
+  <path d="M6 124Q40 146 80 146H220Q262 146 294 122Q276 172 226 174H78Q26 172 6 124z" fill="#f4e6cc"/>
+  <path d="M12 136Q26 170 78 174H226Q272 172 289 134Q262 158 220 160H80Q38 158 12 136z" fill="#d8472b"/>
+  <path d="M14 176Q150 188 286 176" stroke="#c99a5b" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g></svg>
+
+<main>
+<section class="card" id="intro">
+  <h1 id="ttl">One kwitis left for 2026</h1>
+  <p id="until">Turn your sound on.</p>
+  <button class="main" id="go">Light the fuse</button>
+</section>
+<section class="card off" id="end">
+  <h2>Happy New Year 2027</h2>
+  <p>Manigong Bagong Taon! Tap the sky for more.</p>
+  <div class="row"><button class="main" id="again">Watch again</button></div>
+</section>
+</main>
+<style>#end{top:56%}#end h2{font-size:clamp(26px,7vw,48px)}</style>
+<button id="mute" aria-label="Mute sound" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wave" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path id="cross" d="M17 9.5l5 5M22 9.5l-5 5" style="display:none"/></svg></button>
+<p id="say" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+
+<script>
+{
+// The picture for the finale. If it cannot load, the finale shows a parol star.
+const PHOTO = "photo.jpg";
+
+const $ = i => document.getElementById(i), R = Math.random, TAU = Math.PI*2;
+const rnd = (a,b) => a + R()*(b-a), pick = a => a[R()*a.length|0];
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL = ['#ff6b4a','#ffd36b','#7ff0cf','#fff6e6','#ff9ec4','#6fc8ff'];
+const FONT = '"Paytone One",Figtree,sans-serif';
+let W,H,D,hy;
+const fx = $('fx'), g = fx.getContext('2d'), small = document.createElement('canvas'), sg = small.getContext('2d');
+
+/* ---------- harbour ---------- */
+function scene(){
+  W = innerWidth; H = innerHeight; D = Math.min(devicePixelRatio||1, 2); hy = Math.round(H*.8);
+  for (const c of [fx,$('bg'),$('city')]) { c.width = W*D; c.height = H*D; }
+  small.width = Math.ceil(W/3); small.height = Math.ceil(H/3);
+  const b = $('bg').getContext('2d'); b.scale(D,D);
+  let s = b.createLinearGradient(0,0,0,hy);
+  s.addColorStop(0,'#030e12'); s.addColorStop(.6,'#08282e'); s.addColorStop(.88,'#1c4a4a'); s.addColorStop(1,'#8c4a3a');
+  b.fillStyle = s; b.fillRect(0,0,W,hy);
+  let q = 7; const r = () => (q = q*16807%2147483647)/2147483647;
+  for (let i=0;i<W*H/5000;i++){ b.fillStyle = `rgba(255,246,230,${.15+r()*.5})`; const z = r()<.1?2:1; b.fillRect(r()*W, r()*hy*.75, z, z); }
+  s = b.createLinearGradient(0,hy,0,H); s.addColorStop(0,'#2a4543'); s.addColorStop(.25,'#0a2a30'); s.addColorStop(1,'#03151a');
+  b.fillStyle = s; b.fillRect(0,hy,W,H-hy);
+
+  const c = $('city').getContext('2d'); c.scale(D,D);
+  for (const [col,lo,hi,win] of [['#12383c',.07,.19,.16],['#061c21',.03,.11,.34]]) {
+    let x = -10;
+    while (x < W) {
+      const w = 22+r()*38, h = H*(lo+r()*(hi-lo)); c.fillStyle = col; c.fillRect(x,hy-h,w+1,h);
+      if (r()<.3) c.fillRect(x+w*.45,hy-h-14,2,14);
+      if (r()<.25) { c.beginPath(); c.moveTo(x-3,hy-h); c.lineTo(x+w/2,hy-h-w*.35); c.lineTo(x+w+3,hy-h); c.fill(); }
+      for (let yy=hy-h+7; yy<hy-8; yy+=9) for (let xx=x+5; xx<x+w-5; xx+=8)
+        if (r()<win) { c.fillStyle = r()<.8?'#ffc977':'#a8f0dc'; c.globalAlpha = .35+r()*.55; c.fillRect(xx,yy,3,4); c.globalAlpha = 1; }
+      x += w;
+    }
+  }
+  const palm = (x,h,l) => { c.strokeStyle = '#020c0f'; c.lineWidth = 4; c.lineCap='round'; c.beginPath(); c.moveTo(x,hy+2); c.quadraticCurveTo(x+l*6,hy-h*.5,x+l*14,hy-h); c.stroke();
+    c.lineWidth = 3; for (let i=0;i<8;i++){ const a = -Math.PI*(i/7), k = h*.36; c.beginPath(); c.moveTo(x+l*14,hy-h); c.quadraticCurveTo(x+l*14+Math.cos(a)*k*.7,hy-h+Math.sin(a)*k*.7-6,x+l*14+Math.cos(a)*k,hy-h+Math.sin(a)*k*.35+12); c.stroke(); } };
+  palm(W*.05,H*.16,1); palm(W*.12,H*.11,-1); palm(W*.96,H*.17,-1);
+  // parol lanterns strung along the seawall
+  c.fillStyle = '#020c0f'; c.fillRect(0,hy-4,W,6);
+  const n = Math.max(4,Math.round(W/120));
+  for (let i=0;i<n;i++){
+    const x = (i+.5)*W/n, y = hy-30; c.strokeStyle = '#020c0f'; c.lineWidth = 2; c.beginPath(); c.moveTo(x,hy); c.lineTo(x,y); c.stroke();
+    const hue = COL[i%COL.length], gl = c.createRadialGradient(x,y,1,x,y,24); gl.addColorStop(0,hue+'88'); gl.addColorStop(1,hue+'00');
+    c.fillStyle = gl; c.fillRect(x-24,y-24,48,48); c.fillStyle = hue; c.beginPath();
+    for (let k=0;k<10;k++){ const a = -Math.PI/2+k*Math.PI/5, m = k%2?4:10; c.lineTo(x+Math.cos(a)*m,y+Math.sin(a)*m); } c.fill();
+    c.fillStyle = '#fff6e6'; c.beginPath(); c.arc(x,y,2.5,0,TAU); c.fill();
+  }
+}
+
+/* ---------- sound: real recordings, all CC0 from freesound.org ----------
+   boom1 vialgames 736643, boom2 ReadeOnly 186957, boom3 Rudmer_Rotteveel 336011,
+   whoosh ReadeOnly 186933, crackle j1987 140711, crowd-cheer SoundCollectah 109743 */
+let ac, out, muted = false, voices = 0;
+const raw = {}, buf = {};
+for (const n of ['boom1','boom2','boom3','whoosh','crackle','crowd-cheer']) raw[n] = fetch(`sounds/${n}.mp3`).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+function audio(){
+  if (ac) return ac.resume?.();
+  try {
+    ac = new (window.AudioContext||window.webkitAudioContext)();
+    const k = ac.createDynamicsCompressor(); out = ac.createGain(); out.gain.value = muted?0:.9; out.connect(k); k.connect(ac.destination);
+    for (const n in raw) raw[n].then(b => b && ac.decodeAudioData(b)).then(b => { if (b) buf[n] = b; }).catch(()=>{});
+  } catch { ac = null; }
+}
+/* music.mp3 is cut from DJ Nonix's New Year 2027 budots mix: a build-up, a drop for the greeting,
+   then a second drop for the photo that loops. Times are seconds in that file. */
+const GREET = 10.47, PHOTO_DROP = 31, LOOP_END = 91;
+let song, tune = null, want = null;
+fetch('sounds/music.mp3').then(r=>r.arrayBuffer()).then(b=>new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,44100).decodeAudioData(b)).then(b=>{ song = b; if (want) music(want.at+(clock-want.t),want.loop); }).catch(()=>{});
+function music(at,loop){
+  want = {at,loop,t:clock}; if (!ac || !song) return;
+  if (tune && !loop && !tune.loop && Math.abs(tune.at+ac.currentTime-tune.t-at)<.05) return;   // already on the beat
+  hush(.03);
+  const n = ac.createBufferSource(), v = ac.createGain(), t = ac.currentTime; n.buffer = song; v.gain.setValueAtTime(.0001,t); v.gain.linearRampToValueAtTime(.42,t+.015);
+  if (loop) { n.loop = true; n.loopStart = PHOTO_DROP; n.loopEnd = LOOP_END; }
+  n.connect(v); v.connect(out); n.start(t,at); tune = {n,v,at,t,loop};
+}
+function hush(d){ if (!tune) return; const t = ac.currentTime, g = tune.v.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(0,t+d); tune.n.stop(t+d+.02); tune = null; }
+function soften(){ if (tune) { const t = ac.currentTime, g = tune.v.gain; g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(.3,t+4); } }
+function play(n,vol,o={}){
+  if (!ac || muted || !buf[n] || voices>(o.far?10:22)) return;
+  const s = ac.createBufferSource(), v = ac.createGain(); let end = v;
+  s.buffer = buf[n]; s.playbackRate.value = o.rate||rnd(.88,1.12); v.gain.value = vol; s.connect(v);
+  if (o.far) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = rnd(500,1400); v.connect(f); end = f; }
+  if (ac.createStereoPanner) { const q = ac.createStereoPanner(); q.pan.value = Math.max(-.8,Math.min(.8,o.pan||0)); end.connect(q); end = q; }
+  end.connect(out); voices++; s.onended = () => voices--; s.start(ac.currentTime+(o.at||0));
+}
+const boom = (v,x=W/2) => play(pick(v>.6?['boom1']:['boom1','boom2','boom3']),Math.min(1,v*1.25),{pan:x/W*2-1,rate:v>.6?rnd(.78,.9):0});
+const crackle = x => play('crackle',.35,{pan:x/W*2-1,at:.25});
+const whistle = (dur,x) => play('whoosh',.4,{rate:Math.max(.8,Math.min(1.7,1.45/dur)),pan:x/W*2-1});
+// the whole neighbourhood firing in the distance, under the show
+let farAt = 0;
+function distance(){ if (mode==='intro' || clock<farAt) return; farAt = clock+(mode==='end'?rnd(.5,1.8):rnd(.2,.9)); play(R()<.2?'crackle':pick(['boom1','boom2','boom3']),rnd(.08,.24),{far:1,pan:rnd(-.8,.8)}); }
+addEventListener('visibilitychange',()=>{ if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+
+/* ---------- fireworks ---------- */
+let sparks = [], rockets = [], shapes = [], flashes = [], queue = [], clock = 0;
+const later = (t,f) => queue.push([clock+t,f]);
+const spark = (x,y,vx,vy,col,life,o) => sparks.length<2600 && sparks.push({x,y,vx,vy,col,life,age:0,drag:1.5,gr:70,size:2,...o});
+const U = () => Math.min(W,H*.9)/400;
+
+function burst(x,y,kind,vol=.5,k=1){
+  const u = U()*k, a = pick(COL), b = pick(COL), n = W<600?80:120;
+  flashes.push({x,y,col:a,age:0,r:170*u}); boom(vol,x);
+  for (let i=0;i<n;i++){
+    const th = R()*TAU; let v = Math.sqrt(R())*250*u, o = {}, life = rnd(1,1.7), col = i%3?a:b;
+    if (kind==='ring') { v = (i%4?235:120)*u; col = i%4?a:b; }
+    if (kind==='willow') { col = i%5?'#ffd36b':'#fff6e6'; life = rnd(2,3); o = {drag:1.9,gr:48,long:1}; }
+    if (kind==='palm') { if (i>n*.5) break; const q = (i%9)/9*TAU; v = rnd(90,270)*u; spark(x,y,Math.cos(q)*v,Math.sin(q)*v,i%4?a:'#fff6e6',rnd(1.3,2),{long:1,size:2.6}); continue; }
+    if (kind==='crackle') o = {pop: R()<.35};
+    spark(x,y,Math.cos(th)*v,Math.sin(th)*v,col,life,o);
+  }
+  if (kind==='crackle' || kind==='willow') crackle(x);
+}
+function rocket(tx,ty,done,o={}){
+  const dur = o.dur||rnd(.75,1.05), x0 = o.x??W/2+rnd(-.38,.38)*W, y0 = o.y??hy;
+  if (o.loud || R()<.35) whistle(dur,x0);
+  rockets.push({x0,y0,tx,ty,dur,age:0,done,big:o.big});
+}
+const KINDS = ['peony','ring','willow','palm','crackle','peony'];
+const shell = (x=rnd(.1,.9)*W, y=rnd(.1,.45)*H, k=pick(KINDS), vol=.4, z=1) => rocket(x,y,(a,b)=>burst(a,b,k,vol,z),{x:x+rnd(-.1,.1)*W});
+
+/* a picture-shell: every spark flies straight from the burst to its place in the picture */
+function letters(lines,maxW,maxH,cols){
+  const c = document.createElement('canvas'), m = c.getContext('2d'); m.font = '100px '+FONT;
+  const w = Math.max(...lines.map(l=>m.measureText(l).width)), fs = Math.min(maxW/w*100, maxH/lines.length/1.02);
+  c.width = Math.ceil((w*fs/100+8)*D); c.height = Math.ceil(fs*1.02*lines.length*D*1.06);
+  m.scale(D,D); m.font = fs+'px '+FONT; m.textAlign = 'center'; m.textBaseline = 'middle';
+  lines.forEach((l,i)=>{ m.fillStyle = cols[i%cols.length]; m.fillText(l,c.width/D/2,fs*1.02*(i+.52)); });
+  return c;
+}
+function points(src,w,h,n,photo){
+  const k = Math.min(1,420/Math.max(w,h)), c = document.createElement('canvas'); c.width = Math.max(1,w*k|0); c.height = Math.max(1,h*k|0);
+  const m = c.getContext('2d',{willReadFrequently:true}); m.drawImage(src,0,0,c.width,c.height);
+  const d = m.getImageData(0,0,c.width,c.height).data; let area = 0; for (let i=3;i<d.length;i+=4) if (d[i]>120) area++;
+  const st = Math.max(1,Math.sqrt(area/n)), pts = [];
+  for (let y=st/2;y<c.height;y+=st) for (let x=st/2;x<c.width;x+=st){
+    const i = ((y|0)*c.width+(x|0))*4; if (d[i+3]<120) continue;
+    let p = [d[i],d[i+1],d[i+2]]; const l = p[0]*.3+p[1]*.59+p[2]*.11; if (l<110 && !photo) p = p.map(v=>v+(255-v)*(.62-l/250));
+    pts.push({dx:(x/c.width-.5)*w, dy:(y/c.height-.5)*h, col:`rgb(${p.map(v=>v&0xf0|8)})`, ph:R()*TAU, sp:rnd(5,13), lag:rnd(.85,1.2)});
+  }
+  pts.sort((a,b)=>a.col<b.col?-1:1);
+  return {pts, dot:Math.min(4.2,Math.max(1.6,st/k*(photo?.8:.62)))};
+}
+function picture(src,x,y,hold,o={}){
+  const w = o.w||src.width/D, h = o.h||src.height/D;
+  shapes.push({...points(src,w,h,o.n||(W<600?900:1300),o.photo),x,y,w,h,hold,age:0,src:o.keep?src:null,photo:o.photo});
+  flashes.push({x,y,col:'#fff6e6',age:0,r:Math.max(w,h)*.8}); boom(o.keep?1:.7);
+}
+
+/* ---------- logo ---------- */
+let framed = null;
+// the photo inside a star lantern: 1000 x 1120, centre 500,500
+function frame(img){
+  const c = document.createElement('canvas'), m = c.getContext('2d'); c.width = 1000; c.height = 1120; m.translate(500,500);
+  const at = (a,r) => [Math.cos(a)*r, Math.sin(a)*r];
+  for (let i=0;i<5;i++){ const a = -Math.PI/2+i*TAU/5;
+    for (const q of [-1,1]) { m.fillStyle = q<0?'#ffd36b':'#ff6b4a'; m.beginPath(); m.moveTo(...at(a,498)); m.lineTo(...at(a+q*.27,424)); m.lineTo(...at(a,424)); m.fill(); } }
+  m.lineCap = 'round'; m.lineWidth = 13;
+  for (const q of [-1,1]) for (let k=-1;k<2;k++){ m.strokeStyle = k?'#ff9ec4':'#fff6e6'; m.beginPath(); m.moveTo(q*285,400); m.quadraticCurveTo(q*(300+k*14),500,q*305+k*36,598); m.stroke(); }
+  m.save(); m.beginPath(); m.arc(0,0,416,0,TAU); m.clip(); m.drawImage(img,-416,-416,832,832); m.restore();
+  m.lineWidth = 24; m.strokeStyle = '#7ff0cf'; m.beginPath(); m.arc(0,0,424,0,TAU); m.stroke();
+  return c;
+}
+fetch(PHOTO).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{ const i = new Image(); i.onload = () => framed = frame(i); i.src = URL.createObjectURL(b); }).catch(()=>{});
+function parol(z){                                          // stand-in until a logo is set
+  const c = document.createElement('canvas'), m = c.getContext('2d'); c.width = c.height = Math.ceil(z*D); m.scale(z*D/200,z*D/200); m.translate(100,88);
+  const at = (i,r) => [Math.cos(-Math.PI/2+i*Math.PI/5)*r, Math.sin(-Math.PI/2+i*Math.PI/5)*r];
+  m.lineWidth = 5; m.strokeStyle = '#7ff0cf'; m.beginPath(); m.arc(0,0,80,0,TAU); m.stroke();
+  for (let i=0;i<10;i++){ m.fillStyle = i%2?'#ff6b4a':'#ffd36b'; m.beginPath(); m.moveTo(0,0); m.lineTo(...at(i,i%2?31:76)); m.lineTo(...at(i+1,i%2?76:31)); m.fill(); }
+  m.fillStyle = '#fff6e6'; m.beginPath(); m.arc(0,0,11,0,TAU); m.fill(); m.lineWidth = 4; m.lineCap = 'round';
+  for (const q of [-1,1]) for (let k=-1;k<2;k++){ m.strokeStyle = k?'#ff9ec4':'#fff6e6'; m.beginPath(); m.moveTo(q*45,66); m.quadraticCurveTo(q*(50+k*4),84,q*52+k*9,106); m.stroke(); }
+  return c;
+}
+function showLogo(){
+  const mw = Math.min(W*.8,600), mh = H*.29, y = H*.3;
+  if (framed) { const h = Math.min(H*.47,W*.9*1.12), w = h/1.12; picture(framed,W/2,H*.3,1e9,{w,h,keep:1,photo:1,n:W<600?4800:6000}); }
+  else picture(parol(Math.min(mw,mh*1.15)),W/2,y,1e9,{keep:1,n:W<600?1300:1900});
+}
+
+/* ---------- the show ---------- */
+let mode = 'intro';
+const say = t => $('say').textContent = t;
+function finale(){
+  mode = 'show'; $('end').classList.add('off');
+  rocket(W/2,H*.3,()=>{ music(PHOTO_DROP,true); showLogo(); play('crowd-cheer',1,{rate:1,at:.8}); later(3.4,()=>{ mode='end'; $('end').classList.remove('off'); say('Happy New Year 2027'); soften(); }); },{x:W/2,y:hy,dur:1.4,big:1,loud:1});
+}
+function show(){
+  const cy = H*.34, num = (n,t) => later(t,()=>picture(letters([n],W*.6,H*.36,[COL[n%3]]),W/2,cy,.95,{n:600}));
+  num('2',1.35); num('1',2.7);
+  for (let i=0;i<9;i++) later(4+i*.2,()=>shell());
+  later(5.9,()=>rocket(W/2,cy,()=>{ music(GREET); picture(letters(W<H?['Happy','New','Year']:['Happy','New Year'],W*.84,H*(W<H?.42:.46),['#ffd36b','#fff6e6','#ff6b4a']),W/2,cy,3.1); say('Happy New Year'); play('crowd-cheer',.9,{rate:1,at:.5}); },{x:W/2,dur:1.1,big:1,loud:1}));
+  for (let i=0;i<5;i++) later(10+i*.25,()=>shell());
+  later(11.2,()=>rocket(W/2,cy,()=>picture(letters(['2027'],W*.84,H*.34,['#7ff0cf']),W/2,cy,2.8),{x:W/2,big:1,loud:1}));
+  for (let i=0;i<5;i++) later(12.6+i*.55,()=>shell(rnd(.05,.95)*W,rnd(.52,.64)*H,'ring',.25));
+  for (let i=0;i<24;i++) later(15.4+i*.15,()=>shell(undefined,undefined,undefined,.35));
+  later(18.4,()=>{ for (let i=0;i<4;i++) shell((i+.5)*W/4,H*.24,'willow',.5); });
+  later(21.8,finale);
+}
+function reset(){ sparks=[]; rockets=[]; shapes=[]; flashes=[]; queue=[]; }
+function start(){
+  if (mode!=='intro') return; mode = 'show'; audio(); reset(); $('intro').classList.add('off');
+  if (still) { showLogo(); shapes[0].age = 9; draw(0); $('end').classList.remove('off'); mode='end'; $('again').hidden = true; return; }
+  music(GREET-9.25);
+  const f = $('fuse'), L = f.getTotalLength();
+  f.style.strokeDasharray = L; for (let i=0;i<3;i++) later(.12+i*.33,()=>play('crackle',.12,{rate:1.5}));
+  for (let i=0;i<=22;i++) later(i*.05,()=>{
+    const p = f.getPointAtLength(L*(1-i/22)).matrixTransform(f.getScreenCTM()); f.style.strokeDashoffset = L*i/22;
+    for (let k=0;k<7;k++) spark(p.x,p.y,rnd(-90,90),rnd(-120,40),k%2?'#ffd36b':'#fff6e6',rnd(.2,.5),{over:1});
+  });
+  later(1.15,()=>{
+    const b = $('kw').getBoundingClientRect(); $('kw').style.visibility = 'hidden';
+    rocket(W/2,H*.34,()=>{ picture(letters(['3'],W*.6,H*.36,[COL[0]]),W/2,H*.34,.95,{n:600}); show(); },{x:b.left+b.width/2,y:b.top,dur:1.1,big:1,loud:1});
+  });
+}
+$('go').onclick = start;
+$('again').onclick = () => { reset(); hush(.2); mode = 'intro'; $('end').classList.add('off'); $('kw').style.visibility = ''; $('fuse').style.strokeDashoffset = 0; start(); };
+addEventListener('pointerdown',e => { if (mode!=='intro' && !still && !e.target.closest('button')) shell(e.clientX,Math.min(e.clientY,hy-40),undefined,.45); });
+$('mute').onclick = () => { muted = !muted; if (out) out.gain.value = muted?0:.9; $('mute').setAttribute('aria-pressed',muted); $('wave').style.display = muted?'none':''; $('cross').style.display = muted?'':'none'; };
+
+/* ---------- frame ---------- */
+function draw(dt){
+  clock += dt;
+  if (queue.length) { const due = queue.filter(q=>q[0]<=clock); if (due.length) { queue = queue.filter(q=>q[0]>clock); due.forEach(q=>q[1]()); } }
+  g.setTransform(D,0,0,D,0,0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0,0,W,H);
+  g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+
+  flashes = flashes.filter(f=>(f.age+=dt)<.7);
+  for (const f of flashes){ const r = f.r*(1+f.age), k = g.createRadialGradient(f.x,f.y,0,f.x,f.y,r); k.addColorStop(0,f.col); k.addColorStop(1,'transparent'); g.globalAlpha = .4*(1-f.age/.7)**2; g.fillStyle = k; g.fillRect(f.x-r,f.y-r,r*2,r*2); }
+
+  const flying = rockets; rockets = [];
+  for (const r of flying){
+    r.age += dt; const p = Math.min(1,r.age/r.dur), e = 1-(1-p)**2, x = r.x0+(r.tx-r.x0)*e, y = r.y0+(r.ty-r.y0)*e;
+    for (let i=0;i<(r.big?4:2);i++) spark(x+rnd(-1,1),y+4,rnd(-14,14),rnd(20,80),i%2?'#ffd36b':'#ff9a5a',rnd(.25,r.big?.8:.5),{size:r.big?2:1.4});
+    g.globalAlpha = 1; g.fillStyle = '#fff6e6'; g.beginPath(); g.arc(x,y,r.big?3.2:2,0,TAU); g.fill();
+    if (p>=1) r.done(x,y); else rockets.push(r);
+  }
+
+  const live = sparks; sparks = [];
+  for (const s of live){
+    s.age += dt;
+    if (s.age>=s.life) { if (s.pop) for (let i=0;i<5;i++) spark(s.x,s.y,rnd(-70,70),rnd(-70,70),'#fff6e6',rnd(.15,.4),{size:1.4}); continue; }
+    const k = Math.exp(-s.drag*dt); s.vx *= k; s.vy = s.vy*k+s.gr*dt; s.x += s.vx*dt; s.y += s.vy*dt;
+    if (s.y>hy && !s.over) continue;
+    const q = 1-s.age/s.life, t = s.long?.16:.06; g.globalAlpha = q<.35&&R()<.3?q*.4:Math.min(1,q*1.5);
+    g.strokeStyle = s.col; g.lineWidth = s.size*(.5+q*.6); g.beginPath(); g.moveTo(s.x-s.vx*t,s.y-s.vy*t); g.lineTo(s.x+.1,s.y); g.stroke();
+    sparks.push(s);
+  }
+
+  shapes = shapes.filter(s => {
+    s.age += dt; const at = a => 1-Math.pow(2,-8*Math.max(0,Math.min(1.25,a)));
+    if (s.age>s.hold) { for (const p of s.pts) if (R()<.75) spark(s.x+p.dx,s.y+p.dy,p.dx*.25+rnd(-18,18),p.dy*.12+rnd(-30,12),p.col,rnd(.5,1.5),{drag:.8,gr:90,size:s.dot*.8}); return false; }
+    const solid = s.src ? Math.min(1,Math.max(0,s.photo?(s.age-1.9)/1.6:(s.age-1.3)/1.2)) : 0;
+    if (solid) {
+      g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = solid; g.drawImage(s.src,s.x-s.w/2,s.y-s.h/2,s.w,s.h); g.globalCompositeOperation = 'lighter';
+    }
+    let last = ''; const moving = s.age<.8;
+    for (const p of s.pts){
+      const tw = .5+.5*Math.sin(s.age*p.sp+p.ph), a = solid ? Math.max(1-solid, !s.photo&&tw>.995?.9:0) : s.photo ? .85+.15*tw : .55+.45*tw; if (a<=.01) continue;
+      const k = at(s.age*p.lag), x = s.x+p.dx*k, y = s.y+p.dy*k+(s.src?0:Math.max(0,s.age-1)*1.5);
+      g.globalAlpha = a; if (p.col!==last) g.strokeStyle = g.fillStyle = last = p.col;
+      if (moving) { const j = at((s.age-.05)*p.lag); g.lineWidth = s.dot*.7; g.beginPath(); g.moveTo(s.x+p.dx*j,s.y+p.dy*j); g.lineTo(x+.1,y); g.stroke(); }
+      else { const z = s.dot*(.8+.4*tw); g.fillRect(x-z/2,y-z/2,z,z); }
+    }
+    return true;
+  });
+
+  // glow and water reflection, both from a small copy
+  sg.globalCompositeOperation = 'copy'; sg.drawImage(fx,0,0,small.width,small.height);
+  g.globalCompositeOperation = 'lighter'; g.globalAlpha = .4; g.drawImage(small,0,0,W,H);
+  for (const s of shapes) if (s.photo) {                    // photo stays true to its colours, above the glow
+    const solid = Math.min(1,Math.max(0,(s.age-1.9)/1.6)); if (!solid) continue;
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = solid; g.drawImage(s.src,s.x-s.w/2,s.y-s.h/2,s.w,s.h);
+    const cy = s.y-s.h/2+s.h*500/1120, rr = s.w*.424, z = s.w/1000;
+    for (let i=0;i<30;i++){ const a = i/30*TAU, on = .5+.5*Math.sin(s.age*4-i*TAU/5); g.fillStyle = ['#fff6e6','#ffd36b','#ff6b4a'][i%3];
+      g.globalAlpha = solid*(.45+.55*on); g.beginPath(); g.arc(s.x+Math.cos(a)*rr,cy+Math.sin(a)*rr,z*(9+7*on),0,TAU); g.fill(); }
+  }
+  g.globalCompositeOperation = 'lighter';
+  const n = 16, dh = (H-hy)/n, sh = small.height*.8/n;
+  for (let i=0;i<n;i++){ g.globalAlpha = .55*(1-i/n*.6); g.drawImage(small,0,small.height*.8-(i+1)*sh,small.width,sh,Math.sin(clock*2.2+i*.9)*(2+i*.5),hy+Math.round(i*dh),W,Math.round((i+1)*dh)-Math.round(i*dh)); }
+  g.globalAlpha = 1;
+}
+let prev = 0, idle = 0;
+function tick(t){
+  const dt = Math.min(.12,(t-prev)/1000||0); prev = t;
+  if (mode==='end' && (idle+=dt)>2.4) { idle = 0; const l = R()<.5; shell(W*(l?rnd(.04,.2):rnd(.8,.96)),H*rnd(.08,.5),pick(['willow','ring','peony']),.22,.45); }
+  distance(); draw(dt); requestAnimationFrame(tick);
+}
+function until(){
+  const ms = new Date(2027,0,1)-Date.now(); if (mode!=='intro') return;
+  if (ms<=0) { $('ttl').textContent = 'First kwitis of 2027'; return; }
+  const m = Math.ceil(ms/6e4), h = m/60|0;
+  if (h<48) $('until').textContent = `${h?h+' h ':''}${m%60} min until 2027 where you are. Sound on.`;
+}
+scene(); until();
+let rs; addEventListener('resize',()=>{ clearTimeout(rs); rs = setTimeout(()=>{ if (innerWidth===W && innerHeight===H) return; scene(); if (mode==='end') { shapes = []; showLogo(); shapes[0].age = 9; } if (still) draw(0); },150); });
+document.fonts?.load('40px "Paytone One"').catch(()=>{});
+if (!still) requestAnimationFrame(tick);
+}
+</script>
+</body></html>
